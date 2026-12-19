@@ -51,10 +51,10 @@ summary{grid-template-columns:1fr 36px;gap:10px}summary>small{display:none}.metr
 small{font-size:11px}.heading small{display:none}.study{padding:18px 12px}table{font-size:13px}.job{gap:4px}section:not(.hero){padding:36px 0}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button,h3{transition:color .18s,background .18s}}
-.jump{flex-wrap:wrap;justify-content:flex-start;gap:12px 28px;font-size:15px}
+
 .group{margin-top:42px;scroll-margin:24px}
 .group>h3{display:flex;align-items:center;gap:12px;font-size:23px;margin-bottom:16px}
 .group>h3:before{content:'';width:5px;height:22px;background:var(--accent)}
 .group summary{padding:18px 0}
 .group h4{font-size:clamp(20px,1.8vw,26px)}
-@media(max-width:760px){.jump{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}.group{margin-top:32px}}
+@media(max-width:760px){.group{margin-top:32px}}
