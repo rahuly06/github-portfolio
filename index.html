@@ -15,43 +15,52 @@
 <div class="actions"><a class="primary" href="#work">Explore work ↓</a><a class="outline" href="RahulYadav_CV_ML-30.08.26.pdf">View résumé ↗</a></div>
 <div class="social"><a href="https://github.com/rahuly06">GitHub ↗</a><a href="https://www.linkedin.com/in/rahul-yadav-06012000ai/">LinkedIn ↗</a></div></div>
 <figure><img src="Rahul_image.jpg" alt="Rahul Yadav" fetchpriority="high"><figcaption>Based in Wolfsburg, DE</figcaption></figure></section>
-<section id="work"><div class="heading"><h2>Selected work<span>.</span></h2><small>01 — 06</small></div>
+<section id="work"><div class="heading"><h2>Selected work<span>.</span></h2><small>6 projects</small></div>
+<nav class="jump" aria-label="Project categories"><a href="#thesis">Master’s thesis ↓</a><a href="#vision">Computer vision ↓</a><a href="#genai">Generative AI ↓</a><a href="#mlops">MLOps &amp; deployment ↓</a></nav>
+<div class="group" id="thesis"><h3>Master’s thesis</h3>
 <details id="dynamics">
-<summary><small>01</small><div><small>Volkswagen × MOIA</small><h3>Vehicle dynamics for autonomous driving</h3></div><div class="metric">R² > 0.90<small>Open-loop evaluation</small></div><b aria-hidden="true"></b></summary>
+<summary><small>01</small><div><small>Volkswagen × MOIA</small><h4>Vehicle dynamics for autonomous driving</h4></div><div class="metric">R² > 0.90<small>Open-loop evaluation</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>How can a simulator reproduce the motion of a real vehicle from steering and pedal inputs?</h3><div class="flow"><em>CAN signals</em><em>LSTM</em><em>Vehicle states</em><em>XiL simulator</em></div>
 <div class="pair"><div><small>Approach</small><p>I trained an LSTM on CAN signals and added physics-based loss terms to constrain the predicted motion. For closed-loop tests, I fed predicted states back into the model so it could roll forward from control inputs.</p></div><div><small>Results and limits</small><p>Every evaluated signal exceeded 0.90 R² in open loop. I integrated the model into Volkswagen’s simulator to test it with the self-driving stack. Closed-loop drift requires a separate evaluation.</p></div></div>
 
 <div class="actions"><button class="outline" data-demo="Thesis_closedloop.gif">▶ Closed-loop simulation · 10 MB</button><a href="#dynamics">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
+</div>
+<div class="group" id="vision"><h3>Computer vision</h3>
 <details id="fusion">
-<summary><small>02</small><div><small>Computer vision</small><h3>LiDAR and camera fusion on KITTI</h3></div><div class="metric">0.815 → 0.885<small>Validation F1</small></div><b aria-hidden="true"></b></summary>
+<summary><small>02</small><div><small>Sensor fusion · BEV</small><h4>LiDAR and camera fusion on KITTI</h4></div><div class="metric">0.815 → 0.885<small>Validation F1</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>How much does camera color help a LiDAR detector locate cars?</h3><div class="flow"><em>LiDAR + RGB</em><em>Calibration</em><em>BEV grid</em><em>Car detections</em></div>
 <div class="pair"><div><small>Approach</small><p>I projected LiDAR points onto calibrated camera images. A seven-channel bird’s-eye grid combines height, density and intensity with RGB and a visibility mask. A U-Net predicts car centers, size and orientation.</p></div><div><small>Results and limits</small><p>I compared both detectors on 293 validation frames unseen by either model at a confidence threshold of 0.30. The center-based diagnostic F1 improved by 0.070. Official KITTI average precision uses a different evaluation.</p></div></div>
 <table><caption>KITTI · 293 validation frames</caption><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th></tr><tr><td>LiDAR</td><td>0.812</td><td>0.818</td><td>0.815</td></tr><tr><td>Fusion</td><td>0.873</td><td>0.898</td><td>0.885</td></tr></table>
 <div class="actions"><a class="primary" href="https://github.com/rahuly06/kitti-lidar-detection">View code ↗</a><button class="outline" data-demo="kitti_lidar_bev_stream.gif">▶ LiDAR only · 22 MB</button><button class="outline" data-demo="kitti_fusion_bev_stream.gif">▶ Camera fusion · 22 MB</button><a href="#fusion">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
-<details id="training">
-<summary><small>03</small><div><small>ML infrastructure</small><h3>Distributed training with PyTorch</h3></div><div class="metric">ResNet18<small>CIFAR-10 · MLflow</small></div><b aria-hidden="true"></b></summary>
-<div class="study"><h3>How do you compare training runs when the number of GPUs changes?</h3><div class="flow"><em>CIFAR-10</em><em>DDP workers</em><em>Validation</em><em>MLflow</em></div>
-<div class="pair"><div><small>Approach</small><p>I used torchrun to assign one process per GPU and tracked experiment settings and metrics in MLflow. The one-worker example uses a batch of 16. The two-worker configuration uses 8 per worker to hold the global batch size constant.</p></div><div><small>Results and limits</small><p>I verified single-worker training and MLflow logging. The next benchmark is images per second on two GPUs with the same split and epoch count.</p></div></div>
-
-<div class="actions"><a class="primary" href="https://github.com/rahuly06/ddp-pipeline">View code ↗</a><a href="#training">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
-<details id="scenarios">
-<summary><small>04</small><div><small>Applied AI</small><h3>LLM-assisted simulation review</h3></div><div class="metric">50+<small>Simulation scenarios</small></div><b aria-hidden="true"></b></summary>
-<div class="study"><h3>How can engineers review dozens of driving simulations in one place?</h3><div class="flow"><em>Scenario context</em><em>Claude</em><em>Verdicts</em><em>Report</em></div>
-<div class="pair"><div><small>Approach</small><p>I used Python, Boto3 and Claude to compare scenario context with expected behavior and known failure conditions. The workflow gathered scenario outcomes into a single report.</p></div><div><small>Results and limits</small><p>The workflow covered more than 50 scenarios. The count describes coverage. Measuring reliability would require comparing model decisions against expert judgments.</p></div></div>
-
-<div class="actions"><a href="#scenarios">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
 <details id="signs">
-<summary><small>05</small><div><small>Computer vision</small><h3>Traffic sign recognition</h3></div><div class="metric">>99%<small>Cropped-sign accuracy</small></div><b aria-hidden="true"></b></summary>
+<summary><small>03</small><div><small>YOLOv8 · CNN</small><h4>Traffic sign recognition</h4></div><div class="metric">>99%<small>Cropped-sign accuracy</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>Can a classifier trained on isolated signs work as part of a video pipeline?</h3><div class="flow"><em>Road video</em><em>YOLOv8</em><em>CNN</em><em>Sign label</em></div>
 <div class="pair"><div><small>Approach</small><p>I used YOLOv8 to locate traffic signs, then passed each crop to a PyTorch CNN trained on 43 GTSRB classes. A FastAPI endpoint accepts a cropped image and returns its predicted label.</p></div><div><small>Results and limits</small><p>The CNN exceeded 99% accuracy on cropped GTSRB test images. In road footage, missed detections and poor crops can reduce overall accuracy.</p></div></div>
 
 <div class="actions"><a class="primary" href="https://github.com/rahuly06/traffic-sign-recognition">View code ↗</a><button class="outline" data-demo="output_with_cnn.gif">▶ Road footage · 83 MB</button><a href="#signs">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
+</div>
+<div class="group" id="genai"><h3>Generative AI</h3>
+<details id="scenarios">
+<summary><small>04</small><div><small>Claude · AWS</small><h4>LLM-assisted simulation review</h4></div><div class="metric">50+<small>Simulation scenarios</small></div><b aria-hidden="true"></b></summary>
+<div class="study"><h3>How can engineers review dozens of driving simulations in one place?</h3><div class="flow"><em>Scenario context</em><em>Claude</em><em>Verdicts</em><em>Report</em></div>
+<div class="pair"><div><small>Approach</small><p>I used Python, Boto3 and Claude to compare scenario context with expected behavior and known failure conditions. The workflow gathered scenario outcomes into a single report.</p></div><div><small>Results and limits</small><p>The workflow covered more than 50 scenarios. The count describes coverage. Measuring reliability would require comparing model decisions against expert judgments.</p></div></div>
+
+<div class="actions"><a href="#scenarios">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
 <details id="tutor">
-<summary><small>06</small><div><small>Generative AI</small><h3>Conversational language tutor</h3></div><div class="metric">4 modes<small>Gradio · Groq</small></div><b aria-hidden="true"></b></summary>
+<summary><small>05</small><div><small>Gradio · Groq</small><h4>Conversational language tutor</h4></div><div class="metric">4 modes<small>Gradio · Groq</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>How can learners switch from conversation practice to vocabulary help within one interface?</h3><div class="flow"><em>Preferences</em><em>Prompt</em><em>Groq</em><em>Reply</em></div>
 <div class="pair"><div><small>Approach</small><p>I built a Gradio interface that collects the target language, native language and proficiency band. A Python prompt builder combines those choices with conversation history and sends requests to Groq.</p></div><div><small>Results and limits</small><p>Learners can choose lessons, conversation practice, tests or dictionary lookups. A useful next evaluation would check whether responses stay within the selected proficiency band.</p></div></div>
 
 <div class="actions"><a class="primary" href="https://github.com/rahuly06/language-tutor">View code ↗</a><a href="#tutor">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
+</div>
+<div class="group" id="mlops"><h3>MLOps &amp; deployment</h3>
+<details id="training">
+<summary><small>06</small><div><small>Distributed training · MLflow</small><h4>Distributed training with PyTorch</h4></div><div class="metric">ResNet18<small>CIFAR-10 · MLflow</small></div><b aria-hidden="true"></b></summary>
+<div class="study"><h3>How do you compare training runs when the number of GPUs changes?</h3><div class="flow"><em>CIFAR-10</em><em>DDP workers</em><em>Validation</em><em>MLflow</em></div>
+<div class="pair"><div><small>Approach</small><p>I used torchrun to assign one process per GPU and tracked experiment settings and metrics in MLflow. The one-worker example uses a batch of 16. The two-worker configuration uses 8 per worker to hold the global batch size constant.</p></div><div><small>Results and limits</small><p>I verified single-worker training and MLflow logging. The next benchmark is images per second on two GPUs with the same split and epoch count.</p></div></div>
+
+<div class="actions"><a class="primary" href="https://github.com/rahuly06/ddp-pipeline">View code ↗</a><a href="#training">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
+</div>
 </section>
 <section id="experience"><h2>Experience<span>.</span></h2>
 <div class="timeline">
