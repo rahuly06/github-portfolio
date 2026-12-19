@@ -58,3 +58,63 @@ small{font-size:11px}.heading small{display:none}.study{padding:18px 12px}table{
 .group summary{padding:18px 0}
 .group h4{font-size:clamp(20px,1.8vw,26px)}
 @media(max-width:760px){.group{margin-top:32px}}
+
+/* Interactive edition */
+body{font-family:"Segoe UI",Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px)}
+.skip:focus{z-index:10}
+section,details,.group{scroll-margin-top:106px}
+.hero{position:relative;isolation:isolate}
+#network{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,#0002,#0003 35%,#000 60%,#0007)}
+.hero figure{box-shadow:0 16px 35px #1819161c;outline:1px solid var(--line);outline-offset:6px}
+.hero h1{letter-spacing:-.065em;word-spacing:.06em}
+.primary,.outline{border-radius:24px}
+.group summary{grid-template-columns:clamp(94px,12%,140px) 1fr 25% 40px;column-gap:16px;padding:22px 0}
+.thumb{width:100%;border-radius:10px;background:radial-gradient(ellipse at 85% 0,#354449,#101618 80%);box-shadow:inset 0 0 0 1px #ffffff18}
+.group h4{margin-right:12px}
+.study{padding-top:32px}
+.compare{max-width:620px;margin:26px auto}
+.comparison-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.split{--pos:50%;position:relative;aspect-ratio:615/460;background:#000;border-radius:12px;overflow:hidden}
+.split svg,.split input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.split input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+.split:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.split i{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);background:#fff;color:#111;font:24px/42px Arial;text-align:center;width:42px;border-radius:50%}
+.split i:before,.split i:after{content:'';position:absolute;left:20px;bottom:100%;height:320px;width:2px;background:white}
+.split i:after{bottom:auto;top:100%}
+#hint{font-size:14px;max-width:none}
+.job{grid-template-columns:124px 21% 1fr;gap:32px;border:0;position:relative;padding:28px 0}
+.company{display:flex;flex-direction:column;justify-content:center;align-items:center;width:124px;height:76px;background:white;border:1px solid #dededb;border-radius:12px;color:#10294a;font-size:13px}
+.company img{width:84%;height:65%;object-fit:contain}
+.thesis-job img{height:46%}
+.job:before,.job:after{content:'';position:absolute;left:140px;top:45px}
+.job:before{height:100%;width:1px;background:var(--line)}
+.job:last-child:before{display:none}
+.job:after{width:9px;height:9px;border-radius:50%;background:var(--accent);left:136px;box-shadow:0 0 0 5px var(--bg)}
+#contact{background:radial-gradient(ellipse at 100% 100%,#f7763920,transparent 65%)}
+@media(max-width:900px){
+.group summary{grid-template-columns:78px 1fr 36px;gap:8px 14px}
+.thumb{grid-row:1/3;align-self:start;margin-top:6px}
+.group .metric{grid-column:2;grid-row:2;font-size:18px}
+.group summary b{grid-column:3;grid-row:1}
+.job{grid-template-columns:100px 1fr;gap:10px 32px}.company{width:100px;grid-row:1/3}.job:before{left:116px}.job:after{left:112px}.date{margin:0}
+}
+@media(max-width:760px){
+header{position:relative;z-index:1}
+section,details,.group{scroll-margin-top:16px}
+#network{mask-image:linear-gradient(95deg,transparent,#0003 65%,#000a)}
+.group summary{grid-template-columns:58px 1fr 30px;gap:8px 10px}
+.group h4{margin:4px 0;font-size:18px;overflow-wrap:anywhere}
+.group small{font-size:10px;letter-spacing:.5px}
+.group b{line-height:28px}.thumb{border-radius:6px}
+.job{display:block;padding:18px 0 24px 24px}
+.job:before{left:5px}.job:after{left:1px}.company{margin-bottom:14px;height:64px}.date{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+.hero figure img,.thumb,.primary,.outline,summary b{transition:transform .35s ease,background-color .25s}
+.hero figure:hover img{transform:scale(1.39)}
+summary:hover .thumb,.primary:hover,.outline:hover{transform:translateY(-3px)}
+details[open] .study{animation:appear .32s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(-7px)}}
+}
