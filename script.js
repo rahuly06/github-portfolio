@@ -1,10 +1,43 @@
-const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -40px'});document.querySelectorAll('.reveal').forEach(e=>o.observe(e));document.getElementById('year').textContent=new Date().getFullYear();
-
-document.querySelectorAll('.result-viewer').forEach(viewer=>{
-  const tabs=viewer.querySelectorAll('[data-result]');
-  const panels=viewer.querySelectorAll('.result-panel');
-  tabs.forEach(tab=>tab.addEventListener('click',()=>{
-    tabs.forEach(button=>{const selected=button===tab;button.classList.toggle('active',selected);button.setAttribute('aria-selected',String(selected))});
-    panels.forEach(panel=>{const selected=panel.id===tab.dataset.result;panel.hidden=!selected;panel.classList.toggle('active',selected)});
-  }));
-});
+const theme = document.querySelector('#theme');
+function setTheme(dark) {
+  document.documentElement.classList.toggle('dark',dark);
+  theme.setAttribute('aria-pressed',String(dark));
+  document.querySelector('meta[name="theme-color"]').content=dark?'#141616':'#faf9f5';
+}
+try { setTheme(localStorage.getItem('theme')==='dark'); } catch {}
+theme.onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark');
+  setTheme(dark);
+  try {localStorage.setItem('theme',dark?'dark':'light');} catch {}
+};
+function showProject(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(target?.matches('details')){
+    target.open=true;
+    target.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange',showProject);
+showProject();
+for(const project of document.querySelectorAll('details')){
+  const player=project.querySelector('.player');
+  project.ontoggle=()=>{
+    if(!project.open) player.replaceChildren();
+  };
+  for(const button of project.querySelectorAll('[data-demo]')){
+    button.onclick=()=>{
+      const close=document.createElement('button');
+      close.textContent='Close demo ×';
+      close.onclick=()=>{player.replaceChildren();button.focus()};
+      const img=new Image();
+      img.alt=button.textContent;
+      const status=document.createElement('p');
+      status.textContent='Loading demo…';
+      img.onload=()=>status.remove();
+      img.onerror=()=>{status.textContent='Could not load the demo. Check your connection and try again.';img.remove()};
+      player.replaceChildren(close,status,img);
+      close.focus();
+      img.src=button.dataset.demo;
+    };
+  }
+}
