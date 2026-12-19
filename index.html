@@ -7,7 +7,7 @@
 <header><a class="brand" href="#top">RY<span>.</span></a>
 <nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
 <button id="theme" aria-label="Toggle dark mode" aria-pressed="false">◐</button><a class="talk" href="#contact">Let’s talk ↗</a></header>
-<main><section class="hero">
+<main><section class="hero"><canvas id="network" aria-hidden="true"></canvas>
 <div><small class="status">Open to full-time roles</small>
 <h1>Rahul Yadav<span>.</span></h1>
 <h2>Machine Learning Engineer</h2>
@@ -18,7 +18,7 @@
 <section id="work"><div class="heading"><h2>Selected work<span>.</span></h2><small>6 projects</small></div>
 <div class="group" id="thesis"><h3>Master’s thesis</h3>
 <details id="dynamics">
-<summary><small>01</small><div><small>Volkswagen × MOIA</small><h4>Vehicle dynamics for autonomous driving</h4></div><div class="metric">R² > 0.90<small>Open-loop evaluation</small></div><b aria-hidden="true"></b></summary>
+<summary><svg class="thumb" viewBox="0 0 96 64" fill="none" stroke="#c3dfda" stroke-width="1.5" aria-hidden="true"><path d="M-5 72 Q12 34 46 45 T104 12 M-5 59 Q12 21 46 32 T104 0" opacity=".5"/><path d="M-5 65 Q12 27 46 38 T104 6" stroke-dasharray="4 4"/><g transform="translate(49 39) rotate(16)"><rect x="-14" y="-7" width="28" height="14" rx="4" fill="#fd7944"/><path stroke="#181b20" stroke-width="5" d="M-7 0H6"/></g></svg><div><small>Volkswagen × MOIA</small><h4>Vehicle dynamics for autonomous driving</h4></div><div class="metric">R² > 0.90<small>Open-loop evaluation</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>How can a simulator reproduce the motion of a real vehicle from steering and pedal inputs?</h3><div class="flow"><em>CAN signals</em><em>LSTM</em><em>Vehicle states</em><em>XiL simulator</em></div>
 <div class="pair"><div><small>Approach</small><p>I trained an LSTM on CAN signals and added physics-based loss terms to constrain the predicted motion. For closed-loop tests, I fed predicted states back into the model so it could roll forward from control inputs.</p></div><div><small>Results and limits</small><p>Every evaluated signal exceeded 0.90 R² in open loop. I integrated the model into Volkswagen’s simulator to test it with the self-driving stack. Closed-loop drift requires a separate evaluation.</p></div></div>
 
@@ -26,13 +26,22 @@
 </div>
 <div class="group" id="vision"><h3>Computer vision</h3>
 <details id="fusion">
-<summary><small>02</small><div><small>Sensor fusion · BEV</small><h4>LiDAR and camera fusion on KITTI</h4></div><div class="metric">0.815 → 0.885<small>Validation F1</small></div><b aria-hidden="true"></b></summary>
+<summary><svg class="thumb" viewBox="0 0 96 64" fill="none" stroke="#c3dfda" stroke-width="1.5" aria-hidden="true"><g transform="translate(4 46)"><circle r="4" stroke-dasharray="1 3" opacity=".75"/><circle r="9" stroke-dasharray="1 3" opacity=".75"/><circle r="14" stroke-dasharray="1 3" opacity=".75"/><circle r="19" stroke-dasharray="1 3" opacity=".75"/><circle r="24" stroke-dasharray="1 3" opacity=".75"/><circle r="29" stroke-dasharray="1 3" opacity=".75"/><circle r="34" stroke-dasharray="1 3" opacity=".75"/><circle r="39" stroke-dasharray="1 3" opacity=".75"/><circle r="44" stroke-dasharray="1 3" opacity=".75"/><circle r="49" stroke-dasharray="1 3" opacity=".75"/><circle r="54" stroke-dasharray="1 3" opacity=".75"/><circle r="59" stroke-dasharray="1 3" opacity=".75"/><circle r="64" stroke-dasharray="1 3" opacity=".75"/><circle r="69" stroke-dasharray="1 3" opacity=".75"/><circle r="74" stroke-dasharray="1 3" opacity=".75"/></g><path stroke="#ff8956" stroke-width="2" d="M27 27h17v9H27z M58 37h20v11H58z M46 51h11v6H46z"/></svg><div><small>Sensor fusion · BEV</small><h4>LiDAR and camera fusion on KITTI</h4></div><div class="metric">0.815 → 0.885<small>Validation F1</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>How much does camera color help a LiDAR detector locate cars?</h3><div class="flow"><em>LiDAR + RGB</em><em>Calibration</em><em>BEV grid</em><em>Car detections</em></div>
 <div class="pair"><div><small>Approach</small><p>I projected LiDAR points onto calibrated camera images. A seven-channel bird’s-eye grid combines height, density and intensity with RGB and a visibility mask. A U-Net predicts car centers, size and orientation.</p></div><div><small>Results and limits</small><p>I compared both detectors on 293 validation frames unseen by either model at a confidence threshold of 0.30. The center-based diagnostic F1 improved by 0.070. Official KITTI average precision uses a different evaluation.</p></div></div>
-<table><caption>KITTI · 293 validation frames</caption><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th></tr><tr><td>LiDAR</td><td>0.812</td><td>0.818</td><td>0.815</td></tr><tr><td>Fusion</td><td>0.873</td><td>0.898</td><td>0.885</td></tr></table>
+<div class="compare">
+<div class="comparison-label"><strong>LiDAR only</strong><strong>Camera fusion</strong></div>
+<div class="split">
+<svg viewBox="860 132 615 460" aria-hidden="true"><image href="camera_fusion%20result.png" width="1499" height="790"/></svg>
+<svg class="before" viewBox="68 132 615 460" aria-hidden="true"><image href="camera_fusion%20result.png" width="1499" height="790"/></svg>
+<i aria-hidden="true">↔</i>
+<input type="range" min="0" max="100" value="50" aria-label="Percentage of LiDAR-only image shown" aria-describedby="hint">
+</div>
+<p id="hint">KITTI frame 001181 · Drag or use the arrow keys to compare. Green boxes mark labeled cars. Dashed orange boxes show predictions.</p>
+</div><table><caption>KITTI · 293 validation frames</caption><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th></tr><tr><td>LiDAR</td><td>0.812</td><td>0.818</td><td>0.815</td></tr><tr><td>Fusion</td><td>0.873</td><td>0.898</td><td>0.885</td></tr></table>
 <div class="actions"><a class="primary" href="https://github.com/rahuly06/kitti-lidar-detection">View code ↗</a><button class="outline" data-demo="kitti_lidar_bev_stream.gif">▶ LiDAR only · 22 MB</button><button class="outline" data-demo="kitti_fusion_bev_stream.gif">▶ Camera fusion · 22 MB</button><a href="#fusion">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
 <details id="signs">
-<summary><small>03</small><div><small>YOLOv8 · CNN</small><h4>Traffic sign recognition</h4></div><div class="metric">>99%<small>Cropped-sign accuracy</small></div><b aria-hidden="true"></b></summary>
+<summary><svg class="thumb" viewBox="0 0 96 64" fill="none" stroke="#c3dfda" stroke-width="1.5" aria-hidden="true"><path d="M48 38v35" stroke-width="4"/><circle cx="48" cy="31" r="20" fill="white" stroke="#f55c36" stroke-width="5"/><text x="48" y="38" text-anchor="middle" fill="#181818" stroke="none" font-family="Arial" font-weight="bold" font-size="21">50</text><path d="M13 18v-9h9m52 0h9v9M13 47v9h9m52 0h9v-9"/></svg><div><small>YOLOv8 · CNN</small><h4>Traffic sign recognition</h4></div><div class="metric">>99%<small>Cropped-sign accuracy</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>Can a classifier trained on isolated signs work as part of a video pipeline?</h3><div class="flow"><em>Road video</em><em>YOLOv8</em><em>CNN</em><em>Sign label</em></div>
 <div class="pair"><div><small>Approach</small><p>I used YOLOv8 to locate traffic signs, then passed each crop to a PyTorch CNN trained on 43 GTSRB classes. A FastAPI endpoint accepts a cropped image and returns its predicted label.</p></div><div><small>Results and limits</small><p>The CNN exceeded 99% accuracy on cropped GTSRB test images. In road footage, missed detections and poor crops can reduce overall accuracy.</p></div></div>
 
@@ -40,13 +49,13 @@
 </div>
 <div class="group" id="genai"><h3>Generative AI</h3>
 <details id="scenarios">
-<summary><small>04</small><div><small>Claude · AWS</small><h4>LLM-assisted simulation review</h4></div><div class="metric">50+<small>Simulation scenarios</small></div><b aria-hidden="true"></b></summary>
+<summary><svg class="thumb" viewBox="0 0 96 64" fill="none" stroke="#c3dfda" stroke-width="1.5" aria-hidden="true"><rect x="22" y="9" width="52" height="46" rx="5"/><path stroke="#ff925b" d="m30 19 3 3 5-6m-8 15 3 3 5-6m-8 15 3 3 5-6"/><path d="M44 20h21M44 32h17M44 44h21"/></svg><div><small>Claude · AWS</small><h4>LLM-assisted simulation review</h4></div><div class="metric">50+<small>Simulation scenarios</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>How can engineers review dozens of driving simulations in one place?</h3><div class="flow"><em>Scenario context</em><em>Claude</em><em>Verdicts</em><em>Report</em></div>
 <div class="pair"><div><small>Approach</small><p>I used Python, Boto3 and Claude to compare scenario context with expected behavior and known failure conditions. The workflow gathered scenario outcomes into a single report.</p></div><div><small>Results and limits</small><p>The workflow covered more than 50 scenarios. The count describes coverage. Measuring reliability would require comparing model decisions against expert judgments.</p></div></div>
 
 <div class="actions"><a href="#scenarios">Permalink</a></div><div class="player" aria-live="polite"></div></div></details>
 <details id="tutor">
-<summary><small>05</small><div><small>Gradio · Groq</small><h4>Conversational language tutor</h4></div><div class="metric">4 modes<small>Gradio · Groq</small></div><b aria-hidden="true"></b></summary>
+<summary><svg class="thumb" viewBox="0 0 96 64" fill="none" stroke="#c3dfda" stroke-width="1.5" aria-hidden="true"><path d="M15 12h42v27H31l-9 7v-7h-7z"/><path fill="#fa8151" stroke="none" d="M42 27h41v25h-6v7l-10-7H42z"/><path d="M23 21h23M23 28h11" /><path stroke="#161b21" stroke-width="3" stroke-dasharray="3 4" d="M53 40h20"/></svg><div><small>Gradio · Groq</small><h4>Conversational language tutor</h4></div><div class="metric">4 modes<small>Gradio · Groq</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>How can learners switch from conversation practice to vocabulary help within one interface?</h3><div class="flow"><em>Preferences</em><em>Prompt</em><em>Groq</em><em>Reply</em></div>
 <div class="pair"><div><small>Approach</small><p>I built a Gradio interface that collects the target language, native language and proficiency band. A Python prompt builder combines those choices with conversation history and sends requests to Groq.</p></div><div><small>Results and limits</small><p>Learners can choose lessons, conversation practice, tests or dictionary lookups. A useful next evaluation would check whether responses stay within the selected proficiency band.</p></div></div>
 
@@ -54,7 +63,7 @@
 </div>
 <div class="group" id="mlops"><h3>MLOps &amp; deployment</h3>
 <details id="training">
-<summary><small>06</small><div><small>Distributed training · MLflow</small><h4>Distributed training with PyTorch</h4></div><div class="metric">ResNet18<small>CIFAR-10 · MLflow</small></div><b aria-hidden="true"></b></summary>
+<summary><svg class="thumb" viewBox="0 0 96 64" fill="none" stroke="#c3dfda" stroke-width="1.5" aria-hidden="true"><path d="M48 21v11M15 43V32h66v11M48 32v11"/><rect x="36" y="7" width="24" height="14" rx="3" fill="#f57b48" stroke="none"/><rect x="4" y="43" width="22" height="13" rx="3"/><rect x="37" y="43" width="22" height="13" rx="3"/><rect x="70" y="43" width="22" height="13" rx="3"/></svg><div><small>Distributed training · MLflow</small><h4>Distributed training with PyTorch</h4></div><div class="metric">ResNet18<small>CIFAR-10 · MLflow</small></div><b aria-hidden="true"></b></summary>
 <div class="study"><h3>How do you compare training runs when the number of GPUs changes?</h3><div class="flow"><em>CIFAR-10</em><em>DDP workers</em><em>Validation</em><em>MLflow</em></div>
 <div class="pair"><div><small>Approach</small><p>I used torchrun to assign one process per GPU and tracked experiment settings and metrics in MLflow. The one-worker example uses a batch of 16. The two-worker configuration uses 8 per worker to hold the global batch size constant.</p></div><div><small>Results and limits</small><p>I verified single-worker training and MLflow logging. The next benchmark is images per second on two GPUs with the same split and epoch count.</p></div></div>
 
@@ -63,10 +72,10 @@
 </section>
 <section id="experience"><h2>Experience<span>.</span></h2>
 <div class="timeline">
-<article class="job thesis-job reveal"><p class="mono date">2025—2026<br>WOLFSBURG, DE</p><div><small>VOLKSWAGEN · IN COLLABORATION WITH MOIA GMBH</small><h3>Master’s thesis</h3><p>Development of a Data-Driven Vehicle Dynamics Model for XiL Testing Environments—an LSTM-based, physics-informed vehicle model integrated into Volkswagen’s in-house simulator for closed-loop testing with the self-driving stack.</p></div></article>
-<article class="job reveal"><p class="mono date">SEP 2024—OCT 2025<br>DRESDEN, DE</p><div><small>KEYSIGHT TECHNOLOGIES</small><h3>Working Student · SimulationX</h3><p>Developed component-level vehicle dynamics models, improved energy-consumption simulation through tire and suspension behavior, and contributed to realistic OpenCRG road-surface integration.</p></div></article>
-<article class="job reveal"><p class="mono date">AUG 2021—APR 2024<br>MUMBAI, IN</p><div><small>TOYO ENGINEERING INDIA</small><h3>Junior Engineer</h3><p>Designed 3D piping layouts and performed isometric analysis in Aveva E3D for large-scale IOCL and Nayara Energy projects.</p></div></article>
-<article class="job reveal"><p class="mono date">NOV 2018—JUL 2021<br>MUMBAI, IN</p><div><small>ORION RACING INDIA</small><h3>Suspension &amp; Vehicle Dynamics Lead</h3><p>Designed a Z-type anti-roll bar with 22% improved adjustability; developed yaw-moment, traction, and launch-control models for a Formula Student EV.</p></div></article></div></section>
+<article class="job thesis-job reveal"><div class="company"><strong>Volkswagen</strong><img loading="lazy" alt="" src="moia_mobility_logo.jpeg"></div><p class="mono date">2025—2026<br>WOLFSBURG, DE</p><div><small>VOLKSWAGEN · IN COLLABORATION WITH MOIA GMBH</small><h3>Master’s thesis</h3><p>Development of a Data-Driven Vehicle Dynamics Model for XiL Testing Environments—an LSTM-based, physics-informed vehicle model integrated into Volkswagen’s in-house simulator for closed-loop testing with the self-driving stack.</p></div></article>
+<article class="job reveal"><div class="company"><img loading="lazy" alt="" src="Keysight.png"></div><p class="mono date">SEP 2024—OCT 2025<br>DRESDEN, DE</p><div><small>KEYSIGHT TECHNOLOGIES</small><h3>Working Student · SimulationX</h3><p>Developed component-level vehicle dynamics models, improved energy-consumption simulation through tire and suspension behavior, and contributed to realistic OpenCRG road-surface integration.</p></div></article>
+<article class="job reveal"><div class="company"><img loading="lazy" alt="" src="Toyo.png"></div><p class="mono date">AUG 2021—APR 2024<br>MUMBAI, IN</p><div><small>TOYO ENGINEERING INDIA</small><h3>Junior Engineer</h3><p>Designed 3D piping layouts and performed isometric analysis in Aveva E3D for large-scale IOCL and Nayara Energy projects.</p></div></article>
+<article class="job reveal"><div class="company"><img loading="lazy" alt="" src="orionracingindia_logo.jpeg"></div><p class="mono date">NOV 2018—JUL 2021<br>MUMBAI, IN</p><div><small>ORION RACING INDIA</small><h3>Suspension &amp; Vehicle Dynamics Lead</h3><p>Designed a Z-type anti-roll bar with 22% improved adjustability; developed yaw-moment, traction, and launch-control models for a Formula Student EV.</p></div></article></div></section>
 
 
 <section id="about"><h2>About me<span>.</span></h2><div class="pair"><p>I started in mechanical engineering, designing suspension systems for a Formula Student electric car. Today I use that background to check whether a model’s predictions make physical sense. I earned my M.Eng. in AI Engineering of Autonomous Systems at Technische Hochschule Ingolstadt.</p>
