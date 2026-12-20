@@ -118,3 +118,14 @@ summary:hover .thumb,.primary:hover,.outline:hover{transform:translateY(-3px)}
 details[open] .study{animation:appear .32s ease-out}
 @keyframes appear{from{opacity:0;transform:translateY(-7px)}}
 }
+
+/* Reading position and scroll-linked timeline */
+.reading-line{position:fixed;inset:0 0 auto;height:3px;z-index:10;background:var(--accent);transform-origin:left;transform:scaleX(0);pointer-events:none}
+header nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:7px}
+@media screen and (prefers-reduced-motion:no-preference){
+  .timeline.tracking .job:before{width:2px;background:linear-gradient(to bottom,var(--accent) var(--fill,0%),var(--line) var(--fill,0%))}
+  .timeline.tracking .job:after{background:var(--line);transition:background .25s,box-shadow .3s}
+  .timeline.tracking .job.reached:after{background:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 0 6px color-mix(in srgb,var(--accent) 25%,transparent)}
+  .hero figure img{translate:0 var(--drift,0px)}
+}
+@media (prefers-reduced-motion:reduce),print{.reading-line{display:none}}
