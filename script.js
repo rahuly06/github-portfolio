@@ -98,3 +98,70 @@ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).ob
 reduce.addEventListener('change',refresh);
 document.addEventListener('visibilitychange',refresh);
 theme.addEventListener('click',refresh);
+
+
+// Keep normal scrolling and anchor links. Content stays visible without JS.
+function setupScrollEffects(){
+  const bar=document.createElement('div');
+  bar.className='reading-line';
+  bar.setAttribute('aria-hidden','true');
+  document.body.append(bar);
+  const links=Array.from(document.querySelectorAll('header nav a'),link=>[link,document.querySelector(link.hash)]);
+  const jobs=[...document.querySelectorAll('.job')];
+  const portrait=hero.querySelector('figure');
+  const timeline=document.querySelector('.timeline');
+  let scheduled=false;
+  function paint(){
+    scheduled=false;
+    const height=window.innerHeight;
+    const range=document.documentElement.scrollHeight-height;
+    const progress=range>0?Math.min(1,Math.max(0,scrollY/range)):0;
+    const active=links.filter(([,section])=>section.getBoundingClientRect().top<=height*.33).pop();
+    const rects=jobs.map(job=>job.getBoundingClientRect());
+    const photo=portrait.getBoundingClientRect();
+    for(const entry of links){
+      const link=entry[0];
+      if(entry===active)link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+    if(reduce.matches)return;
+    bar.style.transform='scaleX('+progress+')';
+    if(photo.bottom>=0 && photo.top<height){
+      const distance=Math.max(0,height*.55-photo.top-photo.height/2);
+      portrait.style.setProperty('--drift',Math.min(photo.height*.07,distance*.09)+'px');
+    }
+    rects.forEach((rect,i)=>{
+      const offset=height*.64-rect.top-45;
+      jobs[i].classList.toggle('reached',offset>=0);
+      jobs[i].style.setProperty('--fill',Math.min(100,Math.max(0,100*offset/rect.height))+'%');
+    });
+  }
+  function schedule(){
+    if(!scheduled){scheduled=true;requestAnimationFrame(paint)}
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  timeline.classList.add('tracking');
+  const effects=new Set();
+  const reveal=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting,boundingClientRect} of entries){
+      if(!isIntersecting)continue;
+      reveal.unobserve(target);
+      if(reduce.matches||boundingClientRect.top<innerHeight*.28||target.matches(':focus-within,:target'))continue;
+      const anim=target.animate([
+        {opacity:.25,transform:'translateY(22px)'},
+        {opacity:1,transform:'translateY(0)'}
+      ],{duration:540,easing:'cubic-bezier(.2,.72,.24,1)'});
+      effects.add(anim);
+      anim.onfinish=anim.oncancel=()=>effects.delete(anim);
+    }
+  },{rootMargin:'0px 0px -24px'});
+  document.querySelectorAll('.heading,.group>h3,.group details,.job>div,#about>.pair,.credentials>div,#contact h2').forEach(el=>reveal.observe(el));
+  reduce.addEventListener('change',()=>{
+    for(const anim of effects)anim.cancel();
+    schedule();
+  });
+  schedule();
+}
+setupScrollEffects();
